@@ -1,0 +1,148 @@
+---
+import { Picture } from 'astro:assets';
+// Foto provisória. Para trocar: substituir o arquivo mantendo o nome (ou mudar só este import).
+// ATENÇÃO ao trocar: remedir o contraste do texto sobre a parede (ver nota no CSS).
+import fotoHero from '../assets/img/hero-recepcao.png';
+import { WHATSAPP_URL } from '../config/contato';
+---
+
+<section id="topo" class="hero" aria-labelledby="hero-titulo">
+  <div class="hero__texto">
+    {/* TROCAR */}
+    <h1 id="hero-titulo" class="hero__titulo">Odontologia clara, do orçamento ao sorriso</h1>
+    {/* TROCAR */}
+    <p class="hero__lead">Você sai da avaliação sabendo exatamente o que vem pela frente.</p>
+    <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn hero__cta">
+      Agendar avaliação<span class="sr-only"> (abre o WhatsApp em nova aba)</span>
+    </a>
+  </div>
+
+  <div class="hero__foto">
+    <Picture
+      src={fotoHero}
+      formats={['avif', 'webp']}
+      fallbackFormat="jpg"
+      widths={[480, 800, 1080, 1440, 1536]}
+      sizes="(min-width: 72rem) 67.5rem, calc(100vw - 2rem)"
+      alt="Recepção da clínica com luz natural da janela; uma dentista atende no balcão de madeira."
+      loading="eager"
+      fetchpriority="high"
+      class="hero__img"
+    />
+  </div>
+</section>
+
+<style>
+  /* ---------- Mobile e tablet: texto num bloco creme ACIMA da foto ----------
+     Aqui a parede livre fica pequena demais pro texto, então nada vai sobre a foto. */
+  /* Mesma moldura das outras seções: container + gutter em TODAS as larguras. */
+  .hero {
+    position: relative;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  .hero__texto {
+    padding: var(--space-7) 0 var(--space-6);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  .hero__titulo {
+    max-width: 14ch;
+  }
+
+  .hero__lead {
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+    max-width: 32ch;
+  }
+
+  .hero__cta {
+    margin-top: var(--space-2);
+  }
+
+  /* Moldura com aspect-ratio reservado (sem CLS) e cantos suaves. */
+  .hero__foto {
+    /* Largura EXPLÍCITA: sem ela, o max-height (tablet) é repassado pela
+       proporção para a largura e a moldura encolhe em vez de recortar. */
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background-color: var(--muted); /* cor enquanto a foto carrega */
+  }
+
+  /* O <picture> em volta precisa ocupar a moldura inteira,
+     senão o height: 100% da <img> não resolve. */
+  .hero__foto :global(picture) {
+    display: block;
+    height: 100%;
+  }
+
+  /* Classe DIRETO na <img> gerada pelo <Picture>. */
+  .hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 78% 50%; /* no recorte estreito, prioriza balcão + dentista */
+  }
+
+  @media (min-width: 48rem) {
+    .hero__foto {
+      aspect-ratio: 3 / 2; /* foto inteira, sem recorte */
+      /* Teto de altura: perto de 1105–1120px a foto 3:2 empilhada passaria de ~690px.
+         Acima do teto, o object-fit: cover da <img> recorta em cima/embaixo. */
+      max-height: 60svh;
+    }
+
+    .hero__img {
+      object-position: 50% 50%;
+    }
+  }
+
+  /* ---------- Desktop: texto sobre a PAREDE CREME da foto, SEM véu ----------
+     Medição pixel a pixel (pior pixel de cada célula 5%×5%) de --ink sobre a foto:
+     zona x 15–55% / y 0–70% da imagem original = 4,8 a 8,9:1 (passa 4,5:1).
+     Moldura 16:9 com object-position 50% 35% → a imagem é escalada pela largura
+     (x da moldura = x da foto) e mostra y 5,5%–89,8% da foto. Logo a zona segura
+     na moldura é x 15–54% e y 0–74%. O bloco de texto fica dentro disso.
+     Texto e foto dividem a MESMA célula do grid: as % abaixo são da largura da
+     FOTO (não da tela). Margem vertical em % também é da largura: 26% da altura
+     16:9 = 26% × 9/16 = 14,625% da largura. */
+  @media (min-width: 70rem) {
+    .hero {
+      display: grid;
+    }
+
+    .hero__texto,
+    .hero__foto {
+      grid-area: 1 / 1;
+    }
+
+    .hero__texto {
+      z-index: 1;
+      width: 39%;
+      margin: 0 0 14.625% 15%;
+      padding: 0;
+      justify-content: center;
+    }
+
+    .hero__titulo,
+    .hero__lead {
+      max-width: none;
+    }
+
+    .hero__foto {
+      aspect-ratio: 16 / 9;
+      max-height: none; /* no desktop a conta da zona segura depende do 16:9 exato */
+    }
+
+    .hero__img {
+      object-position: 50% 35%;
+    }
+  }
+</style>

@@ -1,0 +1,217 @@
+---
+// Localização: endereço + horário (reaproveitado do config) + mapa do Google.
+// Fundo CREME: volta à base depois da sálvia do Agendamento.
+// Mapa com FACADE: nada do Google carrega (nem bytes, nem cookies) até a pessoa clicar.
+//  - Sem JS: o placeholder é um LINK que abre o local no Google Maps.
+//  - Com JS: o clique monta o iframe no lugar, dentro da mesma moldura (aspect-ratio → CLS 0).
+// Tudo que é trocável (endereço, busca do mapa, horário) está em src/config/contato.ts.
+import { ENDERECO, HORARIOS, MAPA_EMBED_URL, MAPA_LINK_URL, COMO_CHEGAR_URL } from '../config/contato';
+---
+
+<section id="localizacao" class="local" aria-labelledby="local-titulo">
+  <div class="local__inner">
+    <div class="local__dados">
+      {/* TROCAR */}
+      <h2 id="local-titulo">Onde estamos</h2>
+
+      {/* TROCAR: endereço provisório — trocar em src/config/contato.ts (ENDERECO) */}
+      <address class="local__endereco">
+        {ENDERECO.rua}<br />
+        {ENDERECO.bairro}<br />
+        {ENDERECO.cidade}/{ENDERECO.uf}<br />
+        CEP {ENDERECO.cep}
+      </address>
+
+      <div>
+        <h3 class="local__subtitulo">Horário de atendimento</h3>
+        {/* Horário vem de src/config/contato.ts (HORARIOS) — o mesmo do Agendamento */}
+        <dl class="local__horarios">
+          {HORARIOS.map(({ dias, horas }) => (
+            <div class="local__horario">
+              <dt>{dias}</dt>
+              <dd>{horas}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <a href={COMO_CHEGAR_URL} target="_blank" rel="noopener" class="local__link">
+        Como chegar<span class="local__seta" aria-hidden="true">→</span><span class="sr-only"> (abre o Google Maps em nova aba)</span>
+      </a>
+    </div>
+
+    {/* TROCAR: o mapa aponta para um ponto genérico. Para mostrar a clínica, mude
+         MAPA_CONSULTA em src/config/contato.ts para o endereço real completo. */}
+    <div class="local__mapa" data-mapa>
+      <a
+        href={MAPA_LINK_URL}
+        target="_blank"
+        rel="noopener"
+        class="local__facade"
+        data-mapa-abrir
+        data-src={MAPA_EMBED_URL}
+        aria-label="Ver a localização da Lume no mapa"
+      >
+        <svg class="local__pino" viewBox="0 0 32 32" width="44" height="44" aria-hidden="true" focusable="false">
+          <path d="M16 29s-9-8.2-9-15a9 9 0 0 1 18 0c0 6.8-9 15-9 15z" />
+          <circle cx="16" cy="14" r="3.2" />
+        </svg>
+        <span class="btn local__facade-botao" aria-hidden="true">Ver no mapa</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .local {
+    padding-block: var(--space-section);
+  }
+
+  .local__inner {
+    max-width: var(--container);
+    padding-inline: var(--gutter); /* margem lateral por DENTRO do container: alinha com o header */
+    margin-inline: auto;
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .local__dados {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  .local__endereco {
+    font-style: normal; /* <address> vem em itálico por padrão */
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+  }
+
+  .local__subtitulo {
+    font-size: var(--text-h3);
+    margin-bottom: var(--space-3);
+  }
+
+  .local__horarios {
+    margin: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .local__horario {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-3);
+  }
+
+  .local__horario dt {
+    font-weight: var(--weight-semibold);
+  }
+
+  .local__horario dd {
+    margin: 0;
+  }
+
+  /* Link verde (clicável) sobre creme = 6,61:1, sublinhado, alvo ≥44px. */
+  /* inline-block (não flex): só assim a seta inline-block escapa do sublinhado.
+     padding vertical garante alvo ≥44px. */
+  .local__link {
+    display: inline-block;
+    padding-block: var(--space-3);
+    color: var(--action);
+    font-weight: var(--weight-semibold);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  .local__link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .local__seta {
+    display: inline-block; /* corta o sublinhado herdado */
+    margin-left: var(--space-1);
+  }
+
+  /* Moldura do mapa: espaço RESERVADO antes do iframe carregar (sem CLS). */
+  .local__mapa {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background-color: var(--muted); /* aparece enquanto o mapa carrega */
+    border: var(--border);
+  }
+
+  /* Facade: ocupa a moldura inteira. Fundo greige com "ruas" sugeridas em creme
+     (só CSS, sem imagem). Pino terracota (decoração) + selo verde (ação). */
+  .local__facade {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    background-color: var(--muted);
+    background-image:
+      linear-gradient(28deg, transparent 47%, var(--bg) 47.5%, var(--bg) 49%, transparent 49.5%),
+      linear-gradient(-62deg, transparent 58%, var(--bg) 58.5%, var(--bg) 59.5%, transparent 60%),
+      linear-gradient(95deg, transparent 22%, var(--bg) 22.3%, var(--bg) 23%, transparent 23.3%);
+  }
+
+  /* Foco por DENTRO da moldura (overflow: hidden cortaria o contorno de fora). */
+  .local__facade:focus-visible {
+    outline-offset: -6px;
+  }
+
+  .local__pino {
+    fill: var(--bg);
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+
+  .local__facade:hover .local__facade-botao {
+    background-color: var(--action-hover);
+  }
+
+  /* :global — o iframe é criado via JS e não recebe o atributo de escopo do Astro. */
+  .local__mapa :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    /* Aquece o mapa do Google: tira o azul/roxo que briga com a paleta,
+       sem virar preto-e-branco (legibilidade medida). */
+    filter: saturate(0.55) sepia(0.22);
+  }
+
+  /* Desktop: dados à esquerda, mapa à direita. */
+  @media (min-width: 64rem) {
+    .local__inner {
+      grid-template-columns: 5fr 7fr;
+      align-items: center;
+      gap: var(--space-8);
+    }
+  }
+</style>
+
+<script>
+  // Facade do mapa: troca o link-placeholder pelo iframe do Google só no clique.
+  // Sem JS, o link abre o Google Maps normalmente (progressive enhancement).
+  const abrir = document.querySelector<HTMLAnchorElement>('[data-mapa-abrir]');
+
+  abrir?.addEventListener('click', (e) => {
+    e.preventDefault();
+    const iframe = document.createElement('iframe');
+    iframe.src = abrir.dataset.src!;
+    iframe.title = 'Mapa com a localização da Lume Odontologia';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    iframe.allowFullscreen = true;
+    abrir.replaceWith(iframe);
+    iframe.focus(); // quem usa teclado continua no mesmo ponto
+  });
+</script>

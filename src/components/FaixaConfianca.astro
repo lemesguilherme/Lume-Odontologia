@@ -1,0 +1,120 @@
+---
+// Faixa de confiança: 3 provas rápidas logo abaixo do hero.
+// Fundo creme + texto grafite (12,98:1). Estrelas em terracota são ÍCONE
+// decorativo (3,60:1 sobre creme, ≥3:1): a nota já está escrita em texto.
+const provas = [
+  { numero: '12', rotulo: 'anos de clínica', leitura: '12 anos de clínica' }, // TROCAR
+  { numero: '3.500+', rotulo: 'pacientes atendidos', leitura: 'Mais de 3.500 pacientes atendidos' }, // TROCAR
+  { numero: '4,9', rotulo: 'de nota no Google', leitura: 'Nota 4,9 de 5 no Google', estrelas: true }, // TROCAR
+];
+---
+
+<section class="faixa" aria-labelledby="faixa-titulo">
+  <h2 id="faixa-titulo" class="sr-only">A Lume em números</h2>
+  {/* TROCAR: todos os números abaixo são placeholder */}
+  <ul class="faixa__lista">
+    {provas.map(({ numero, rotulo, leitura, estrelas }) => (
+      <li class="faixa__item">
+        <span class="sr-only">{leitura}</span>
+        <span class="faixa__numero" aria-hidden="true">{numero}</span>
+        <span class="faixa__rotulo" aria-hidden="true">
+          {estrelas && (
+            <span class="faixa__estrelas">
+              {[1, 2, 3, 4, 5].map(() => (
+                <svg viewBox="0 0 20 20" width="18" height="18" focusable="false">
+                  <path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.9z" />
+                </svg>
+              ))}
+            </span>
+          )}
+          {rotulo}
+        </span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .faixa {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: var(--space-8) var(--gutter); /* 64px: mesmo respiro da faixa de Convênios */
+  }
+
+  /* Mobile: cada prova numa linha (número à esquerda, rótulo à direita),
+     separadas por divisória greige. */
+  .faixa__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-block: var(--border);
+  }
+
+  .faixa__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+  }
+
+  .faixa__item + .faixa__item {
+    border-top: var(--border);
+  }
+
+  .faixa__numero {
+    min-width: 5ch;
+    font-family: var(--font-display);
+    font-variation-settings: var(--display-variation);
+    font-size: var(--text-h2);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-display);
+    line-height: 1;
+  }
+
+  .faixa__rotulo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: 1rem; /* corpo mínimo 16px */
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+  }
+
+  .faixa__estrelas {
+    display: flex;
+    gap: 2px;
+  }
+
+  .faixa__estrelas svg {
+    fill: var(--accent);
+  }
+
+  /* Tablet+: uma linha horizontal, 3 colunas com divisória vertical. */
+  @media (min-width: 48rem) {
+    .faixa__lista {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .faixa__item {
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-3);
+      padding: var(--space-6) var(--space-4);
+      text-align: center;
+    }
+
+    .faixa__item + .faixa__item {
+      border-top: 0;
+      border-left: var(--border);
+    }
+
+    .faixa__numero {
+      min-width: 0;
+    }
+
+    .faixa__rotulo {
+      align-items: center;
+    }
+  }
+</style>

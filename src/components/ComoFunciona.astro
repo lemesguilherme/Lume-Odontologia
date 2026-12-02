@@ -1,0 +1,163 @@
+---
+// Como funciona / Sua primeira visita — 4 passos numerados. Padrão novo: sem cards.
+// Fundo GREIGE (--muted): separa da Transparência (sálvia, acima) e da Equipe (creme, abaixo).
+// Números em GRAFITE: terracota sobre greige = 2,58:1 (reprova até ícone); grafite = 9,31:1.
+// Conector em CREME: greige sobre greige sumiria; creme/greige = 1,39:1, sutil e decorativo.
+// Link final verde (--action) sobre greige = 4,75:1 (passa AA como texto).
+import { WHATSAPP_URL } from '../config/contato';
+
+const passos = [
+  { titulo: 'Você agenda pelo WhatsApp', texto: 'Escolhe o melhor horário, sem compromisso e sem cadastro.' },
+  { titulo: 'Avaliação completa', texto: 'Examinamos, tiramos suas dúvidas e mostramos tudo na tela.' },
+  { titulo: 'Orçamento por escrito', texto: 'Etapas, prazos e valores no papel. Sem surpresa depois.' },
+  { titulo: 'Você decide com calma', texto: 'Você leva o orçamento para casa e decide no seu tempo.' },
+];
+---
+
+<section id="como-funciona" class="como" aria-labelledby="como-titulo">
+  <div class="como__inner">
+    {/* TROCAR */}
+    <h2 id="como-titulo" class="como__titulo">Sua primeira visita, passo a passo</h2>
+
+    {/* TROCAR: títulos e textos dos passos são placeholder.
+         role="list": com list-style none, o Safari deixa de anunciar a lista. */}
+    <ol class="passos" role="list">
+      {passos.map(({ titulo, texto }, i) => (
+        <li class="passo">
+          <div class="passo__topo" aria-hidden="true">
+            <span class="passo__numero">{i + 1}</span>
+            <span class="passo__linha"></span>
+          </div>
+          <h3 class="passo__titulo">{titulo}</h3>
+          <p class="passo__texto">{texto}</p>
+        </li>
+      ))}
+    </ol>
+
+    <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="como__link">
+      Começar pelo passo 1<span class="como__seta" aria-hidden="true">→</span><span class="sr-only"> (abre o WhatsApp em nova aba)</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .como {
+    background-color: var(--muted);
+    padding-block: var(--space-section);
+  }
+
+  .como__inner {
+    max-width: var(--container);
+    padding-inline: var(--gutter); /* margem lateral por DENTRO do container: alinha com o header */
+    margin-inline: auto;
+  }
+
+  .como__titulo {
+    max-width: 18ch;
+    margin-bottom: var(--space-7);
+  }
+
+  /* Mobile: passos empilhados, número à esquerda, sem conector. */
+  .passos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .passo {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    column-gap: var(--space-4);
+  }
+
+  .passo__topo {
+    grid-row: span 2;
+  }
+
+  /* Número: protagonista. Fraunces display, peso 400 (fino e elegante), grafite. */
+  .passo__numero {
+    display: block;
+    font-family: var(--font-display);
+    font-variation-settings: var(--display-variation);
+    font-size: clamp(3rem, 2.609rem + 1.739vw, 4rem); /* 48 → 64px */
+    font-weight: var(--weight-regular);
+    line-height: 1;
+  }
+
+  .passo__linha {
+    display: none;
+  }
+
+  .passo__titulo {
+    align-self: end;
+    margin-bottom: var(--space-2);
+  }
+
+  .passo__texto {
+    max-width: 32ch;
+  }
+
+  /* Link final: texto verde (clicável = verde), sublinhado, alvo ≥44px. */
+  /* inline-block (não flex): só assim a seta inline-block escapa do sublinhado.
+     padding vertical garante alvo ≥44px. */
+  .como__link {
+    display: inline-block;
+    padding-block: var(--space-3);
+    margin-top: var(--space-7);
+    color: var(--action);
+    font-weight: var(--weight-semibold);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+
+  .como__link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* inline-block corta o sublinhado herdado: a seta fica limpa. */
+  .como__seta {
+    display: inline-block;
+    margin-left: var(--space-1);
+  }
+
+  /* Desktop: 4 lado a lado, número em cima e conector creme até o próximo passo. */
+  @media (min-width: 64rem) {
+    .passos {
+      grid-template-columns: repeat(4, 1fr);
+      column-gap: var(--space-6);
+    }
+
+    .passo {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .passo__topo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      margin-bottom: var(--space-5);
+    }
+
+    .passo__linha {
+      display: block;
+      flex: 1;
+      height: 1px;
+      background-color: var(--bg);
+      /* estica pelo espaço entre colunas até encostar no próximo número */
+      margin-right: calc(-1 * var(--space-6) + var(--space-4));
+    }
+
+    .passo:last-child .passo__linha {
+      visibility: hidden;
+    }
+
+    /* No flex em coluna, o align-self: end do mobile alinharia o título à DIREITA. */
+    .passo__titulo {
+      align-self: auto;
+    }
+  }
+</style>

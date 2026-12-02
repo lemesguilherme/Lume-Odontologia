@@ -1,0 +1,162 @@
+---
+// Agendamento / Contato — a conversão principal (clique → WhatsApp). SEM formulário.
+// Fundo SÁLVIA (peso de fechamento; Convênios acima é creme). Mesma regra da Transparência:
+//  - Sobre a sálvia vai SÓ o h2 grande: grafite/sálvia = 3,85:1 (texto grande ≥24px → 3:1).
+//  - Todo o resto num cartão CREME: grafite/creme = 12,98:1.
+//  - Botão verde DENTRO do cartão: borda verde/creme = 6,61:1 (sobre sálvia seria 1,96:1).
+// Composição CENTRALIZADA (a Transparência é em 2 colunas) — mesmo sistema, outro desenho.
+import { WHATSAPP_URL, TELEFONE_EXIBICAO, TELEFONE_LINK, EMAIL, HORARIOS } from '../config/contato';
+---
+
+<section id="contato" class="agenda" aria-labelledby="agenda-titulo">
+  <div class="agenda__inner">
+    {/* TROCAR */}
+    <h2 id="agenda-titulo" class="agenda__titulo">Vamos cuidar do seu sorriso?</h2>
+
+    <div class="agenda__cartao">
+      {/* TROCAR */}
+      <p class="agenda__lead">
+        A avaliação é sem compromisso e você sai com o orçamento por escrito. Um clique e a gente
+        combina o melhor horário.
+      </p>
+
+      <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn agenda__cta">
+        Agendar pelo WhatsApp<span class="sr-only"> (abre em nova aba)</span>
+      </a>
+
+      {/* TROCAR: telefone, e-mail e horário vêm de src/config/contato.ts */}
+      <dl class="canais">
+        <div class="canal">
+          <dt>Telefone</dt>
+          <dd>
+            <a href={TELEFONE_LINK} class="canal__link" aria-label={`Ligar para a Lume: ${TELEFONE_EXIBICAO}`}>
+              {TELEFONE_EXIBICAO}
+            </a>
+          </dd>
+        </div>
+        <div class="canal">
+          <dt>E-mail</dt>
+          <dd>
+            <a href={`mailto:${EMAIL}`} class="canal__link" aria-label={`Enviar e-mail para ${EMAIL}`}>
+              {EMAIL}
+            </a>
+          </dd>
+        </div>
+        <div class="canal">
+          <dt>Horário</dt>
+          {HORARIOS.map(({ dias, horas }) => (
+            <dd class="canal__horario">{dias}: <span class="canal__horas">{horas}</span></dd>
+          ))}
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .agenda {
+    background-color: var(--calm);
+    padding: var(--space-section) var(--gutter);
+  }
+
+  .agenda__inner {
+    max-width: 52rem;
+    margin-inline: auto;
+    display: grid;
+    gap: var(--space-6);
+    text-align: center;
+  }
+
+  /* Único texto sobre a sálvia: grande, grafite, 3,85:1. */
+  .agenda__titulo {
+    font-size: var(--text-h1); /* fechamento com o mesmo peso do hero: 36 → 60px */
+    font-weight: var(--weight-semibold);
+    margin-inline: auto;
+    max-width: 16ch;
+  }
+
+  .agenda__cartao {
+    background-color: var(--bg);
+    border-radius: var(--radius);
+    padding: var(--space-7) var(--space-5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .agenda__lead {
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+    max-width: 38ch;
+  }
+
+  /* CTA principal da página: o maior botão do site. */
+  .agenda__cta {
+    min-height: 3.5rem; /* 56px */
+    padding-inline: var(--space-5); /* no 360, 48px de cada lado estourava a largura */
+    font-size: 1.125rem;
+  }
+
+  /* Canais: divisória greige acima, 1 coluna no mobile, 3 no tablet+. */
+  .canais {
+    width: 100%;
+    margin: 0;
+    padding-top: var(--space-6);
+    border-top: var(--border);
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .canal dt {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-1);
+  }
+
+  .canal dd {
+    margin: 0;
+  }
+
+  /* Links de contato: verde (clicável) sobre creme = 6,61:1, sublinhado, alvo ≥44px. */
+  .canal__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    color: var(--action);
+    font-weight: var(--weight-medium);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    overflow-wrap: anywhere;
+  }
+
+  .canal__link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* "9h às 19h" nunca quebra no meio; se faltar espaço, quebra depois dos dias. */
+  .canal__horas {
+    white-space: nowrap;
+  }
+
+  .canal__horario + .canal__horario {
+    margin-top: var(--space-1);
+  }
+
+  @media (min-width: 48rem) {
+    .agenda__cartao {
+      padding: var(--space-8) var(--space-7);
+    }
+
+    .agenda__cta {
+      padding-inline: var(--space-7);
+    }
+
+    .canais {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

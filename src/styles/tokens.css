@@ -1,0 +1,77 @@
+/* ==========================================================================
+   tokens.css — Lume Odontologia
+   Tokens semânticos por papel visual, com contrastes WCAG verificados.
+   ========================================================================== */
+
+:root {
+  /* ---------- Paleta (papéis) ---------- */
+  --bg: #F7F3EE;            /* Creme — fundo principal. Grafite sobre ele = 12,98:1 (AAA). */
+  --ink: #2B2A28;           /* Grafite quente — TODO texto de corpo e títulos. */
+  --calm: #6E8B7A;          /* Sálvia — blocos, molduras, ícones GRANDES. NUNCA texto pequeno
+                               (sálvia/creme = 3,37:1; grafite/sálvia = 3,85:1). */
+  --accent: #C0674A;        /* Terracota — SÓ DECORAÇÃO: ícones de linha, estrelas.
+                               NUNCA botão, NUNCA texto pequeno (3,60:1 sobre creme). */
+  --accent-strong: #A8543A; /* Terracota escuro — SÓ DECORAÇÃO (reservado, hoje sem uso). NUNCA botão. */
+  --muted: #D8CFC4;         /* Greige — fundos sutis e divisórias. Grafite sobre ele = 9,31:1 (AAA). */
+  --surface: #FFFFFF;       /* Branco — cards sobre o creme. Grafite sobre ele = 14,34:1. */
+
+  /* ---------- Ação (clicável) ----------
+     REGRA SEMÂNTICA: verde = ação/clicável; terracota = decoração, nunca botão;
+     sálvia = bloco/moldura grande, nunca texto pequeno. */
+  --action: #3E5D4C;        /* Eucalipto profundo — fundo de TODO botão/CTA. Branco sobre ele = 7,30:1 (AAA). */
+  --action-hover: color-mix(in srgb, var(--action) 85%, var(--ink)); /* hover: escurece, contraste só sobe */
+  --on-accent: #FFFFFF;     /* Texto sobre --action (CTA). Nome mantido para não quebrar o uso. */
+  --focus: var(--ink);      /* Anel de foco. Grafite passa ≥3:1 sobre creme, greige, branco e sálvia. */
+
+  /* ---------- Tipografia ---------- */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;   /* SÓ títulos grandes (h1–h3). */
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Fraunces: WONK desligado (no arquivo ele vem LIGADO por padrão).
+     O eixo opsz fica automático (acompanha o tamanho: título de 60px usa opsz 60). */
+  --display-variation: "WONK" 0;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Escala modular fluida: de 360px (mobile) até 1280px (desktop).
+     Razão ~1,25 no mobile e ~1,333 no desktop. */
+  --text-sm: 0.9375rem;                                   /* 15px — só legenda/rodapé, nunca corpo. */
+  --text-base: clamp(1rem, 0.951rem + 0.217vw, 1.125rem); /* 16 → 18px — corpo (mínimo 16px). */
+  --text-lg: clamp(1.125rem, 1.076rem + 0.217vw, 1.25rem);/* 18 → 20px — subtítulo, lead. */
+  --text-h3: clamp(1.25rem, 1.152rem + 0.435vw, 1.5rem);  /* 20 → 24px */
+  --text-h2: clamp(1.75rem, 1.456rem + 1.304vw, 2.5rem);  /* 28 → 40px */
+  --text-h1: clamp(2.25rem, 1.663rem + 2.609vw, 3.75rem); /* 36 → 60px */
+
+  --leading-tight: 1.15;  /* títulos display */
+  --leading-snug: 1.3;    /* h3, lead */
+  --leading-body: 1.6;    /* corpo */
+
+  --tracking-display: -0.01em;
+  --measure: 65ch;        /* largura máxima confortável de parágrafo */
+
+  /* ---------- Espaçamento (base 4px) ---------- */
+  --space-1: 0.25rem;  /*  4px */
+  --space-2: 0.5rem;   /*  8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.5rem;   /* 24px */
+  --space-6: 2rem;     /* 32px */
+  --space-7: 3rem;     /* 48px */
+  --space-8: 4rem;     /* 64px */
+
+  --space-section: clamp(4rem, 2.435rem + 6.957vw, 8rem); /* padding vertical de seção: 64 → 128px */
+
+  /* ---------- Layout e formas ---------- */
+  --container: 72rem;                                     /* 1152px */
+  --gutter: clamp(1rem, 0.511rem + 2.174vw, 2.25rem);     /* margem lateral: 16 → 36px */
+  --radius: 14px;                                         /* cards, botões e molduras de foto */
+  --border: 1px solid var(--muted);                       /* divisória sutil */
+  --tap-min: 44px;                                        /* alvo de toque mínimo */
+  --header-h: 4.5rem;                                     /* altura do header fixo (72px) — âncoras param abaixo dele */
+
+  /* ---------- Movimento (discreto) ---------- */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --duration: 200ms;
+}

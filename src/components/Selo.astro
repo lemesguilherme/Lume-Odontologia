@@ -1,0 +1,15 @@
+---
+// Símbolo da Lume (selo verde com "L" creme), inline no HTML.
+// Fonte ÚNICA: public/favicon.svg — trocar o favicon troca também o logo do Header e do Rodapé.
+// Decorativo (aria-hidden): o nome acessível vem do link que o envolve.
+import seloSvg from '../../public/favicon.svg?raw';
+
+interface Props {
+  class?: string;
+}
+
+const { class: classe = '' } = Astro.props;
+const svg = seloSvg.replace('<svg ', `<svg class="${classe}" aria-hidden="true" focusable="false" `);
+---
+
+<Fragment set:html={svg} />

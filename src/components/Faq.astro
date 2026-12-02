@@ -1,0 +1,135 @@
+---
+// FAQ — acordeão com <details>/<summary> nativos: acessível sem JS.
+// Fundo BRANCO de ponta a ponta: Depoimentos (acima) são cards brancos SOBRE creme;
+// aqui o branco vira a própria faixa, sem cards — muda o ritmo sem inventar cor.
+// Ícone +/− terracota (decoração): 3,98:1 sobre branco, 3,60:1 no hover creme (≥3:1).
+const perguntas = [
+  {
+    p: 'A avaliação tem custo?',
+    r: 'A primeira avaliação custa R$ XX e já inclui exame completo e orçamento por escrito. Se você seguir com o tratamento aqui, esse valor é abatido.',
+  },
+  {
+    p: 'Dói?',
+    r: 'Na maioria dos procedimentos, não: usamos anestesia e avisamos antes de cada etapa. Se algo incomodar, é só levantar a mão que a gente para.',
+  },
+  {
+    p: 'Vocês atendem meu convênio?',
+    r: 'Atendemos particular e alguns convênios (veja a lista logo abaixo). Na dúvida, mande o nome do seu plano pelo WhatsApp e confirmamos antes da consulta.',
+  },
+  {
+    p: 'Dá para parcelar?',
+    r: 'Sim. As formas de pagamento e o número de parcelas já vêm no orçamento por escrito, antes de você decidir qualquer coisa.',
+  },
+  {
+    p: 'Preciso de encaminhamento?',
+    r: 'Não. Você agenda direto pelo WhatsApp. Se tiver exames ou radiografias recentes, pode trazer. Ajudam bastante na avaliação.',
+  },
+  {
+    p: 'Em quanto tempo consigo horário?',
+    r: 'Normalmente em poucos dias. Casos de dor são priorizados e, sempre que possível, atendidos no mesmo dia.',
+  },
+];
+---
+
+<section id="faq" class="faq" aria-labelledby="faq-titulo">
+  <div class="faq__inner">
+    {/* TROCAR */}
+    <h2 id="faq-titulo" class="faq__titulo">Perguntas frequentes</h2>
+
+    {/* TROCAR: perguntas e respostas são placeholder (inclusive o valor R$ XX) */}
+    <div class="faq__lista">
+      {perguntas.map(({ p, r }) => (
+        <details class="faq__item">
+          <summary class="faq__pergunta">
+            <span>{p}</span>
+            <svg class="faq__icone" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+              <path d="M5 12h14" />
+              <path class="faq__icone-vertical" d="M12 5v14" />
+            </svg>
+          </summary>
+          <div class="faq__resposta">
+            <p>{r}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    background-color: var(--surface);
+    padding: var(--space-section) var(--gutter);
+  }
+
+  /* Coluna única e estreita: leitura confortável, muito respiro. */
+  .faq__inner {
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+
+  .faq__titulo {
+    margin-bottom: var(--space-6);
+  }
+
+  .faq__lista {
+    border-top: var(--border);
+  }
+
+  .faq__item {
+    border-bottom: var(--border);
+  }
+
+  /* Summary: sem marcador nativo, alvo ≥44px, pergunta à esquerda e ícone à direita. */
+  .faq__pergunta {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: var(--tap-min);
+    padding: var(--space-5) var(--space-3);
+    margin-inline: calc(-1 * var(--space-3)); /* hover/foco respiram sem desalinhar o texto */
+    border-radius: var(--radius);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+    cursor: pointer;
+    transition: background-color var(--duration) var(--ease);
+  }
+
+  .faq__pergunta::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__pergunta:hover {
+    background-color: var(--bg);
+  }
+
+  .faq__icone {
+    flex: none;
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.75;
+    stroke-linecap: round;
+  }
+
+  /* + vira −: a barra vertical encolhe ao abrir. */
+  .faq__icone-vertical {
+    transform-box: fill-box; /* origem = centro da própria barra, não do viewBox */
+    transform-origin: center;
+    transition: transform var(--duration) var(--ease);
+  }
+
+  .faq__item[open] .faq__icone-vertical {
+    transform: scaleY(0);
+  }
+
+  .faq__resposta {
+    padding-bottom: var(--space-5);
+  }
+
+  .faq__resposta p {
+    max-width: 60ch;
+  }
+</style>

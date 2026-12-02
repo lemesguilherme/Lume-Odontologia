@@ -1,0 +1,129 @@
+---
+// Equipe: as duas sócias. Molduras retrato 4:5 com aspect-ratio reservado (sem CLS).
+//
+// FOTOS — para trocar é só COLOCAR o arquivo, sem mexer no código:
+//   src/assets/img/equipe-marina.png
+//   src/assets/img/equipe-helena.png
+// (também aceita .jpg, .jpeg ou .webp com o mesmo nome)
+// Se o arquivo existir, vira <Picture> AVIF+WebP, lazy. Se não, fica a moldura greige.
+// Depois de adicionar a foto, reinicie o `npm run dev` se o estilo bugar (cache do Vite).
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { DENTISTAS } from '../config/equipe';
+
+const fotos = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/img/equipe-*.{jpg,jpeg,png,webp}',
+  { eager: true },
+);
+const fotoDe = (nome: string) =>
+  Object.entries(fotos).find(([caminho]) => caminho.includes(`/equipe-${nome}.`))?.[1].default;
+
+// Dados das dentistas: src/config/equipe.ts (TROCAR lá).
+const dentistas = DENTISTAS.map((d) => ({ ...d, foto: fotoDe(d.foto) }));
+---
+
+<section id="equipe" class="equipe" aria-labelledby="equipe-titulo">
+  {/* TROCAR */}
+  <h2 id="equipe-titulo" class="equipe__titulo">Quem cuida de você</h2>
+
+  {/* TROCAR: nomes, especialidades, CRO e frases vêm de src/config/equipe.ts */}
+  <ul class="equipe__lista">
+    {dentistas.map(({ foto, nome, especialidade, cro, frase, alt }) => (
+      <li class="dentista">
+        <div class="dentista__foto">
+          {foto && (
+            <Picture
+              src={foto}
+              formats={['avif', 'webp']}
+              fallbackFormat="jpg"
+              widths={[400, 640, 860]}
+              sizes="(min-width: 48rem) 27rem, calc(100vw - 2rem)"
+              alt={alt}
+              loading="lazy"
+              class="dentista__img"
+            />
+          )}
+        </div>
+        <h3 class="dentista__nome">{nome}</h3>
+        <p class="dentista__especialidade">{especialidade}</p>
+        <p class="dentista__cro">{cro}</p>
+        <p class="dentista__humana">{frase}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .equipe {
+    max-width: 58rem; /* mais estreito que o container: retratos não ficam gigantes */
+    margin-inline: auto;
+    padding: var(--space-section) var(--gutter);
+  }
+
+  .equipe__titulo {
+    margin-bottom: var(--space-7);
+  }
+
+  .equipe__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  /* "Card" sem caixa dura: retrato emoldurado + texto logo abaixo, sobre o creme. */
+  .dentista {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Moldura retrato 4:5 reservada; greige enquanto não há foto. */
+  .dentista__foto {
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background-color: var(--muted);
+    margin-bottom: var(--space-5);
+  }
+
+  .dentista__foto :global(picture) {
+    display: block;
+    height: 100%;
+  }
+
+  /* Classe DIRETO na <img> gerada pelo <Picture>. */
+  .dentista__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%; /* prioriza rosto e ombros */
+  }
+
+  .dentista__nome {
+    margin-bottom: var(--space-1);
+  }
+
+  .dentista__especialidade {
+    font-weight: var(--weight-medium);
+  }
+
+  /* CRO: discreto pelo TAMANHO (15px, peso 400), não pela cor.
+     --muted (greige) é cor de fundo: como texto sobre creme daria ~1,4:1. */
+  .dentista__cro {
+    font-size: var(--text-sm);
+    letter-spacing: 0.02em;
+    margin-bottom: var(--space-3);
+  }
+
+  .dentista__humana {
+    max-width: 40ch;
+  }
+
+  @media (min-width: 48rem) {
+    .equipe__lista {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-7) var(--space-6);
+    }
+  }
+</style>

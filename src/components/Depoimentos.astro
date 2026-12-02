@@ -1,0 +1,169 @@
+---
+// Depoimentos estilo Google. Grid (sem carrossel: mais simples, sem JS, sem autoplay).
+// 6 avaliações → fecham 1 / 2 / 3 colunas sem card órfão.
+// Cards BRANCOS: a seção de cima (Equipe) é texto solto sobre creme — o branco
+// separa visualmente e lembra o "cartão de avaliação" que o público já conhece.
+// Estrelas: mesmo SVG terracota da Faixa (decoração). A nota vai em texto (sr-only).
+const depoimentos = [
+  {
+    nome: 'Carla M.',
+    nota: 5,
+    texto: 'Saí da avaliação com o orçamento impresso, etapa por etapa. Do começo ao fim do tratamento, não mudou nada.',
+  },
+  {
+    nome: 'Rodrigo S.',
+    nota: 5,
+    texto: 'Achava que ia precisar fazer canal. A Dra. Marina me mostrou no raio-x que dava pra só acompanhar.',
+  },
+  {
+    nome: 'Patrícia L.',
+    nota: 5,
+    texto: 'Tenho pavor de dentista, sério. Me trataram com uma paciência enorme e explicaram tudo antes de fazer qualquer coisa.',
+  },
+  {
+    nome: 'André F.',
+    nota: 4,
+    texto: 'Atendimento excelente, preço justo. Único porém: demorou um pouco pra achar horário no sábado.',
+  },
+  {
+    nome: 'Juliana T.',
+    nota: 5,
+    texto: 'Fiz alinhador com a Dra. Helena. Prazo e valor bateram certinho com o combinado.',
+  },
+  {
+    nome: 'Marcos V.',
+    nota: 5,
+    texto: 'Nada daquela pressão pra fechar pacote. Gostei tanto que levei a família toda!',
+  },
+];
+
+const ESTRELA = 'M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.9z';
+---
+
+<section id="depoimentos" class="depo" aria-labelledby="depo-titulo">
+  {/* TROCAR */}
+  <h2 id="depo-titulo" class="depo__titulo">Quem já passou por aqui</h2>
+
+  {/* TROCAR: nomes, notas e textos são placeholder */}
+  <ul class="depo__grid">
+    {depoimentos.map(({ nome, nota, texto }) => (
+      <li class="depo-card">
+        <figure class="depo-card__figura">
+          <blockquote class="depo-card__texto">
+            <p>{texto}</p>
+          </blockquote>
+          {/* Autoria vem por último no HTML (ordem de citação) e sobe no visual via CSS. */}
+          <figcaption class="depo-card__topo">
+            <span class="depo-card__inicial" aria-hidden="true">{nome.charAt(0)}</span>
+            <span>
+              <span class="depo-card__nome">{nome}</span>
+              <span class="sr-only">, nota {nota} de 5</span>
+              <span class="depo-card__estrelas" aria-hidden="true">
+                {[1, 2, 3, 4, 5].map((i) => (
+                  <svg viewBox="0 0 20 20" width="16" height="16" focusable="false" class={i <= nota ? 'cheia' : 'vazia'}>
+                    <path d={ESTRELA} />
+                  </svg>
+                ))}
+              </span>
+            </span>
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .depo {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: var(--space-section) var(--gutter);
+  }
+
+  .depo__titulo {
+    margin-bottom: var(--space-7);
+  }
+
+  .depo__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  /* Card branco + borda greige fina (mesmo sistema dos Serviços). */
+  .depo-card {
+    padding: var(--space-6);
+    background-color: var(--surface);
+    border: var(--border);
+    border-radius: var(--radius);
+  }
+
+  .depo-card__figura {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .depo-card__topo {
+    order: -1; /* autoria aparece em cima */
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  /* Inicial: círculo greige com letra grafite (9,31:1). Decorativa (aria-hidden). */
+  .depo-card__inicial {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background-color: var(--muted);
+    font-family: var(--font-display);
+    font-variation-settings: var(--display-variation);
+    font-size: 1.25rem;
+    font-weight: var(--weight-semibold);
+    line-height: 1;
+  }
+
+  .depo-card__nome {
+    display: block;
+    font-weight: var(--weight-semibold);
+    line-height: 1.3;
+  }
+
+  .depo-card__estrelas {
+    display: flex;
+    gap: 2px;
+    margin-top: var(--space-1);
+  }
+
+  .depo-card__estrelas svg {
+    stroke: var(--accent);
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+  }
+
+  .depo-card__estrelas .cheia { fill: var(--accent); }
+  .depo-card__estrelas .vazia { fill: none; }
+
+  .depo-card__texto p {
+    max-width: none;
+  }
+
+  @media (min-width: 48rem) {
+    .depo__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .depo__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+    }
+  }
+</style>

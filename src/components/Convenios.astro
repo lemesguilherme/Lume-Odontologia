@@ -1,0 +1,87 @@
+---
+// Convênios — faixa curta.
+// LOGOS SÃO PLACEHOLDERS PROPOSITAIS, SEM MARCA: nada de logo de convênio real
+// (direito de terceiro: exige autorização de uso). Molduras greige neutras
+// com "Convênio X" até existirem os logos oficiais autorizados.
+// Fundo CREME: o FAQ acima é branco. Em fundo greige, a moldura greige sumiria (1,00:1).
+// Texto na moldura: grafite sobre greige = 9,31:1.
+const convenios = ['Convênio A', 'Convênio B', 'Convênio C', 'Convênio D', 'Convênio E', 'Convênio F']; // TROCAR
+---
+
+<section id="convenios" class="conv" aria-labelledby="conv-titulo">
+  <div class="conv__inner">
+    <div class="conv__texto">
+      {/* TROCAR */}
+      <h2 id="conv-titulo">Atendemos particular e convênios</h2>
+      {/* TROCAR */}
+      <p>
+        Não encontrou o seu plano aqui? A gente explica as opções particulares, com valores claros
+        e sem enrolação.
+      </p>
+    </div>
+
+    {/* TROCAR: placeholders sem marca — substituir pelos logos oficiais dos convênios atendidos */}
+    <ul class="conv__lista" role="list" aria-label="Convênios atendidos">
+      {convenios.map((nome) => (
+        <li class="conv__logo">{nome}</li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* Faixa curta: menos padding que as seções principais. */
+  .conv {
+    padding-block: var(--space-8);
+  }
+
+  .conv__inner {
+    max-width: var(--container);
+    padding-inline: var(--gutter); /* margem lateral por DENTRO do container: alinha com o header */
+    margin-inline: auto;
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .conv__texto {
+    display: grid;
+    gap: var(--space-4); /* título → parágrafo: 16px, igual a Serviços */
+  }
+
+  .conv__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 6 molduras: 2 × 3 no mobile */
+    gap: var(--space-3);
+  }
+
+  /* Moldura neutra no lugar do logo. Altura fixa = logos reais caberão sem CLS. */
+  .conv__logo {
+    display: grid;
+    place-items: center;
+    min-height: 4.5rem;
+    padding: var(--space-3);
+    border-radius: var(--radius);
+    background-color: var(--muted);
+    font-weight: var(--weight-medium);
+    text-align: center;
+  }
+
+  @media (min-width: 48rem) {
+    .conv__lista {
+      grid-template-columns: repeat(3, 1fr); /* 3 × 2 */
+      gap: var(--space-4);
+    }
+  }
+
+  /* Desktop: texto à esquerda, logos à direita em 3 × 2. */
+  @media (min-width: 64rem) {
+    .conv__inner {
+      grid-template-columns: 5fr 7fr;
+      align-items: center;
+      gap: var(--space-7);
+    }
+  }
+</style>

@@ -1,0 +1,307 @@
+---
+// Header fixo: logo, navegação por âncoras e CTA "Agendar avaliação".
+// Fundo creme SÓLIDO sempre: a faixa de cima da foto do hero (porta/janela)
+// mediu 0,7–2:1 com grafite — transparente reprovaria.
+import { WHATSAPP_URL } from '../config/contato';
+import Selo from './Selo.astro';
+
+const links = [
+  { href: '#servicos', label: 'Serviços' },
+  { href: '#transparencia', label: 'Transparência' },
+  { href: '#equipe', label: 'Equipe' },
+  { href: '#depoimentos', label: 'Depoimentos' },
+  { href: '#contato', label: 'Contato' },
+];
+---
+
+<header class="header" data-header>
+  <div class="header__inner">
+    {/* TROCAR: logo = selo (public/favicon.svg) + nome. Mobile: só o selo; desktop: selo + "Lume" */}
+    <a href="#topo" class="header__logo" aria-label="Lume Odontologia, página inicial">
+      <Selo class="header__selo" />
+      <span class="header__nome" aria-hidden="true">Lume</span>
+    </a>
+
+    <nav class="header__nav" aria-label="Principal">
+      <button
+        type="button"
+        class="header__toggle"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+        data-menu-toggle
+      >
+        <span class="header__toggle-icon" aria-hidden="true"></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <ul id="menu-principal" class="header__menu" data-menu>
+        {links.map(({ href, label }) => (
+          <li><a href={href} class="header__link">{label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href={WHATSAPP_URL} target="_blank" rel="noopener" class="btn header__cta">
+      Agendar avaliação<span class="sr-only"> (abre o WhatsApp em nova aba)</span>
+    </a>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--bg);
+    border-bottom: 1px solid transparent;
+    transition: box-shadow var(--duration) var(--ease), border-color var(--duration) var(--ease);
+  }
+
+  /* Ao rolar: divisória greige + sombra leve. */
+  .header.is-scrolled {
+    border-bottom-color: var(--muted);
+    box-shadow: 0 6px 20px -14px color-mix(in srgb, var(--ink) 35%, transparent);
+  }
+
+  .header__inner {
+    max-width: var(--container);
+    min-height: var(--header-h);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .header__logo {
+    font-family: var(--font-display);
+    font-variation-settings: var(--display-variation);
+    font-size: 1.75rem;
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--tracking-display);
+    line-height: 1;
+    text-decoration: none;
+    /* alvo de toque ≥ 44px */
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-min);
+    min-width: var(--tap-min);
+    margin-right: auto;
+  }
+
+  /* Selo: vem do favicon.svg via set:html, sem o atributo de escopo → :global. */
+  .header__logo :global(.header__selo) {
+    display: block;
+    flex: none;
+    width: 2.25rem;  /* 36px */
+    height: 2.25rem;
+  }
+
+  /* Mobile/tablet: só o selo (libera espaço pro CTA e o menu). */
+  .header__nome {
+    display: none;
+  }
+
+  /* ---------- Mobile: hambúrguer ---------- */
+  .header__nav {
+    order: 3; /* botão do menu fica à direita do CTA */
+  }
+
+  .header__toggle {
+    display: grid;
+    place-items: center;
+    width: var(--tap-min);
+    height: var(--tap-min);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  /* Três linhas desenhadas com uma barra + ::before/::after (vira X ao abrir). */
+  .header__toggle-icon,
+  .header__toggle-icon::before,
+  .header__toggle-icon::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: var(--ink);
+    transition: transform var(--duration) var(--ease), background-color var(--duration) var(--ease);
+  }
+
+  .header__toggle-icon {
+    position: relative;
+  }
+
+  .header__toggle-icon::before,
+  .header__toggle-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .header__toggle-icon::before { transform: translateY(-7px); }
+  .header__toggle-icon::after { transform: translateY(7px); }
+
+  .header__toggle[aria-expanded="true"] .header__toggle-icon { background-color: transparent; }
+  .header__toggle[aria-expanded="true"] .header__toggle-icon::before { transform: rotate(45deg); }
+  .header__toggle[aria-expanded="true"] .header__toggle-icon::after { transform: rotate(-45deg); }
+
+  /* Painel do menu: desce abaixo do header, fundo creme sólido. */
+  .header__menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    list-style: none;
+    margin: 0;
+    padding: var(--space-3) var(--gutter) var(--space-6);
+    background-color: var(--bg);
+    border-bottom: var(--border);
+    box-shadow: 0 16px 24px -20px color-mix(in srgb, var(--ink) 40%, transparent);
+  }
+
+  .header__menu:not(.is-open) {
+    display: none;
+  }
+
+  .header__menu li + li {
+    border-top: var(--border);
+  }
+
+  .header__link {
+    display: flex;
+    align-items: center;
+    min-height: 3rem; /* ≥ 44px */
+    font-size: var(--text-lg);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+
+  .header__cta {
+    padding-inline: var(--space-4);
+  }
+
+  /* ---------- Desktop: menu inline ---------- */
+  @media (min-width: 64rem) {
+    .header__inner {
+      gap: var(--space-6);
+    }
+
+    /* Desktop: selo + "Lume" lado a lado. */
+    .header__logo :global(.header__selo) {
+      width: 2rem; /* 32px — acompanha a altura do nome */
+      height: 2rem;
+    }
+
+    .header__nome {
+      display: inline;
+    }
+
+    .header__nav {
+      order: 0;
+    }
+
+    .header__toggle {
+      display: none;
+    }
+
+    .header__menu,
+    .header__menu:not(.is-open) {
+      position: static;
+      display: flex;
+      gap: var(--space-5);
+      padding: 0;
+      background: none;
+      border: 0;
+      box-shadow: none;
+    }
+
+    .header__menu li + li {
+      border-top: 0;
+    }
+
+    .header__link {
+      min-height: var(--tap-min);
+      font-size: 1rem;
+      text-underline-offset: 0.35em;
+      text-decoration-thickness: 1px;
+      text-decoration-color: transparent;
+      transition: text-decoration-color var(--duration) var(--ease);
+    }
+
+    /* Hover: sublinhado verde (--action) — clicável fala verde. Texto segue grafite. */
+    .header__link:hover {
+      text-decoration-line: underline;
+      text-decoration-color: var(--action);
+    }
+
+    .header__cta {
+      padding-inline: var(--space-5);
+    }
+  }
+</style>
+
+<script>
+  // Menu mobile: aria-expanded, foco preso enquanto aberto, fecha no Esc,
+  // ao clicar num link ou ao passar para o layout desktop.
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const desktop = window.matchMedia('(min-width: 64rem)');
+
+  if (header && toggle && menu) {
+    const links = Array.from(menu.querySelectorAll<HTMLAnchorElement>('a'));
+
+    const setOpen = (open: boolean, devolverFoco = false) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.querySelector('.sr-only')!.textContent = open ? 'Fechar menu' : 'Menu';
+      menu.classList.toggle('is-open', open);
+      if (open) links[0]?.focus();
+      else if (devolverFoco) toggle.focus();
+    };
+
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+    links.forEach((link) => link.addEventListener('click', () => setOpen(false)));
+
+    document.addEventListener('keydown', (e) => {
+      if (!isOpen()) return;
+
+      if (e.key === 'Escape') {
+        setOpen(false, true);
+        return;
+      }
+
+      // Foco preso: circula entre o botão do menu e os links.
+      if (e.key === 'Tab') {
+        const focaveis = [toggle, ...links];
+        const primeiro = focaveis[0];
+        const ultimo = focaveis[focaveis.length - 1];
+        if (e.shiftKey && document.activeElement === primeiro) {
+          e.preventDefault();
+          ultimo.focus();
+        } else if (!e.shiftKey && document.activeElement === ultimo) {
+          e.preventDefault();
+          primeiro.focus();
+        } else if (!focaveis.includes(document.activeElement as HTMLElement)) {
+          e.preventDefault();
+          primeiro.focus();
+        }
+      }
+    });
+
+    desktop.addEventListener('change', (e) => {
+      if (e.matches) setOpen(false);
+    });
+
+    // Sombra/divisória ao rolar.
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+</script>

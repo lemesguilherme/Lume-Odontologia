@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import { SEO_TITULO, SEO_DESCRICAO, OG_TITULO, OG_DESCRICAO, OG_IMAGEM, schemaClinica } from '../config/seo';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+// Textos de SEO ficam em src/config/seo.ts (TROCAR lá).
+const { title = SEO_TITULO, description = SEO_DESCRICAO } = Astro.props;
+
+// URLs absolutas só existem quando o domínio é conhecido (ver astro.config.mjs).
+// Sem domínio (build local), canonical/og:url/og:image não são gerados — melhor ausente que errado.
+const site = Astro.site;
+const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
+const ogImagem = site ? new URL(OG_IMAGEM.caminho, site).href : undefined;
+// <: impede que um "</script>" em algum texto feche a tag antes da hora.
+const jsonLd = JSON.stringify(schemaClinica(site)).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    {/* Ícones. Ordem importa: o .ico com sizes="32x32" vem ANTES, senão o Chrome prefere
+        o .ico ao SVG; navegadores modernos ficam com o SVG, os antigos com o .ico. */}
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />{/* 180×180, fundo verde cheio */}
+
+    {/* Compartilhamento (WhatsApp, Instagram, LinkedIn, Facebook) */}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Lume Odontologia" />
+    <meta property="og:title" content={OG_TITULO} />
+    <meta property="og:description" content={OG_DESCRICAO} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImagem && <meta property="og:image" content={ogImagem} />}
+    {ogImagem && <meta property="og:image:width" content={String(OG_IMAGEM.largura)} />}
+    {ogImagem && <meta property="og:image:height" content={String(OG_IMAGEM.altura)} />}
+    {ogImagem && <meta property="og:image:alt" content={OG_IMAGEM.alt} />}
+
+    {/* X / Twitter */}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={OG_TITULO} />
+    <meta name="twitter:description" content={OG_DESCRICAO} />
+    {ogImagem && <meta name="twitter:image" content={ogImagem} />}
+    {ogImagem && <meta name="twitter:image:alt" content={OG_IMAGEM.alt} />}
+
+    {/* Dados estruturados (schema.org Dentist) — dados vêm de src/config/contato.ts */}
+    <script type="application/ld+json" set:html={jsonLd} />
+
+    {/* Preload só das duas fontes variáveis (uma por família) */}
+    <link rel="preload" href="/fonts/fraunces-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

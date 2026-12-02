@@ -1,0 +1,164 @@
+---
+// Serviços: 5 cards + bloco de introdução como 1ª célula do grid.
+// 1 + 5 = 6 células → fecha 2×3 no tablet e 3×2 no desktop (sem card órfão).
+// Ícones: SVG de linha, traço terracota --accent (ícone grande, 3,60:1 sobre creme,
+// 3,98:1 sobre branco — ≥3:1). Todo texto em grafite.
+const servicos = [
+  {
+    icone: 'prancheta',
+    titulo: 'Clínica geral',
+    texto: 'Consulta, restauração, canal e extração. Explicamos o que precisa ser feito agora e o que pode esperar.',
+  },
+  {
+    icone: 'escala',
+    titulo: 'Estética',
+    texto: 'Lentes de contato dental, facetas e clareamento. Só indicamos quando faz sentido para o seu caso. Quando não faz, a gente fala.',
+  },
+  {
+    icone: 'arcada',
+    titulo: 'Ortodontia e alinhadores',
+    texto: 'Aparelho fixo ou alinhadores invisíveis. Você vê o plano e o prazo estimado antes de decidir começar.',
+  },
+  {
+    icone: 'implante',
+    titulo: 'Implante',
+    texto: 'Reposição de dentes perdidos. Etapas, prazos e valores ficam por escrito, para não ter surpresa no meio do caminho.',
+  },
+  {
+    icone: 'escudo',
+    titulo: 'Prevenção e limpeza',
+    texto: 'Limpeza, revisão periódica e orientação para casa. Cuidar cedo é mais simples e mais barato. E evita tratamento grande lá na frente.',
+  },
+];
+---
+
+<section id="servicos" class="servicos" aria-labelledby="servicos-titulo">
+  <div class="servicos__grid">
+    <div class="servicos__intro">
+      {/* TROCAR */}
+      <h2 id="servicos-titulo">Cuidado completo, sem empurrar tratamento</h2>
+      {/* TROCAR */}
+      <p>Tratamos o que você precisa. Só isso. Cada indicação vem com o porquê, as alternativas e o valor.</p>
+    </div>
+
+    {/* TROCAR: títulos e descrições dos serviços são placeholder */}
+    {servicos.map(({ icone, titulo, texto }) => (
+      <div class="card">
+        <svg class="card__icone" viewBox="0 0 32 32" width="40" height="40" aria-hidden="true" focusable="false">
+          {icone === 'prancheta' && (
+            <>
+              <rect x="7" y="6" width="18" height="22" rx="3" />
+              <rect x="12" y="4" width="8" height="4" rx="1.5" />
+              <path d="M11 14h10M11 18.5h10M11 23h6" />
+            </>
+          )}
+          {icone === 'escala' && (
+            <>
+              {/* escala de cor em leque (tons usados no clareamento) */}
+              <rect class="preenche" x="13" y="5" width="6" height="21" rx="3" transform="rotate(-24 16 26)" />
+              <rect class="preenche" x="13" y="5" width="6" height="21" rx="3" transform="rotate(24 16 26)" />
+              <rect class="preenche" x="13" y="5" width="6" height="21" rx="3" />
+            </>
+          )}
+          {icone === 'arcada' && (
+            <>
+              <path d="M6 7c0 12 4 19 10 19s10-7 10-19" />
+              <path d="M11 7c0 8 2 13 5 13s5-5 5-13" />
+            </>
+          )}
+          {icone === 'implante' && (
+            <>
+              <rect x="9" y="5" width="14" height="6" rx="2" />
+              <path d="M12 11h8l-1 13-3 3-3-3z" />
+              <path d="M12.3 15.5l7.4-1.5M12.6 20l6.8-1.5" />
+            </>
+          )}
+          {icone === 'escudo' && (
+            <>
+              <path d="M16 4l10 4v7c0 7-4.5 11-10 13-5.5-2-10-6-10-13V8z" />
+              <path d="M11.5 16l3 3 6-6" />
+            </>
+          )}
+        </svg>
+        <h3 class="card__titulo">{titulo}</h3>
+        <p class="card__texto">{texto}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .servicos {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: var(--space-section) var(--gutter);
+  }
+
+  .servicos__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  /* Introdução: sem caixa, só texto — diferencia do card e dá respiro. */
+  .servicos__intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-4);
+    padding-block-end: var(--space-4);
+  }
+
+  .servicos__intro p {
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+  }
+
+  /* Card: branco sobre creme (claro/higiênico, grafite a 14,34:1),
+     borda greige fina só para definir a borda — sem sombra pesada. */
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    background-color: var(--surface);
+    border: var(--border);
+    border-radius: var(--radius);
+  }
+
+  .card__icone {
+    margin-bottom: var(--space-2);
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Peças sobrepostas do ícone: fundo branco para a da frente cobrir a de trás. */
+  .card__icone .preenche {
+    fill: var(--surface);
+  }
+
+  .card__texto {
+    max-width: none;
+  }
+
+  @media (min-width: 48rem) {
+    .servicos__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .servicos__intro {
+      padding-block-end: 0;
+      padding-inline-end: var(--space-5);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .servicos__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+    }
+  }
+</style>
